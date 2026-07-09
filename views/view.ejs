@@ -1,0 +1,70 @@
+<%- include('partials/header') %>
+
+  <main class="detail-main">
+    <a href="/" class="back-link">
+      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <path d="M19 12H5M5 12L11 18M5 12L11 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      Back to shelf
+    </a>
+
+    <article class="detail-card">
+      <div class="detail-cover-col">
+        <div class="detail-cover">
+          <img
+            src="https://covers.openlibrary.org/b/isbn/<%= book.isbn %>-L.jpg"
+            alt="Cover of <%= book.title %>"
+            onerror="this.parentElement.classList.add('no-cover')"
+          >
+          <span class="no-cover-label">No cover found</span>
+        </div>
+        <div class="detail-fold" aria-hidden="true"></div>
+
+        <div class="detail-actions">
+          <a href="/books/<%= book.id %>/edit" class="btn btn-edit">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M18.5 2.5a2.12 2.12 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            Edit entry
+          </a>
+          <form action="/books/<%= book.id %>?_method=DELETE" method="POST" onsubmit="return confirm('Are you sure you want to permanently delete this book entry?');">
+          <button type="submit" class="btn btn-delete" id="deleteBtn">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M3 6h18M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2m3 0-1 14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2L4 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            Delete
+          </button>
+          </form>
+        </div>
+      </div>
+
+      <div class="detail-content">
+        <span class="detail-rating" title="My rating"><%= book.rating %><span class="card-rating-max">/10</span></span>
+        <h1 class="detail-title"><%= book.title %></h1>
+        <p class="detail-author"><%= book.author %></p>
+        <p class="detail-meta">
+          Read <%= new Date(book.date_read).toLocaleString('default', { month: 'long', year: 'numeric' }) %>
+          &middot; ISBN <%= book.isbn %>
+        </p>
+
+        <div class="detail-divider" role="separator"></div>
+
+        <h2 class="notes-heading">My notes</h2>
+        <div class="detail-notes">
+          <% if (book.notes && book.notes.trim().length > 0) { %>
+            <% book.notes.split('\n').filter(line => line.trim().length > 0).forEach(paragraph => { %>
+              <p><%= paragraph %></p>
+            <% }) %>
+          <% } else { %>
+            <p>No notes yet for this one.</p>
+          <% } %>
+        </div>
+      </div>
+    </article>
+
+   
+    
+  </main>
+
+<%- include('partials/footer') %>

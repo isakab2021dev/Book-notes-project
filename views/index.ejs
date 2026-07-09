@@ -1,0 +1,87 @@
+<%- include('partials/header') %>
+
+  <main>
+    <section class="controls" aria-label="Search and sort">
+      <div class="controls-inner">
+        <div class="search-wrap">
+          <svg class="search-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2"/>
+            <line x1="21" y1="21" x2="16.65" y2="16.65" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+          <input
+            type="text"
+            id="searchInput"
+            class="search-input"
+            placeholder="Search by title or author…"
+            aria-label="Search books by title or author"
+            autocomplete="off"
+          />
+        </div>
+
+        <div class="sort-group" role="group" aria-label="Sort books">
+          <span class="sort-label">Sort by</span>
+          <button type="button" class="sort-btn is-active" data-sort="recency">
+            <span class="sort-btn-text">Recency</span>
+          </button>
+          <button type="button" class="sort-btn" data-sort="rating">
+            <span class="sort-btn-text">Rating</span>
+          </button>
+          <button type="button" class="sort-btn" data-sort="title">
+            <span class="sort-btn-text">Title</span>
+          </button>
+        </div>
+
+        <a href="/books/new" class="add-btn">
+          <span class="add-btn-icon" aria-hidden="true">+</span>
+          <span>Add a book</span>
+        </a>
+      </div>
+    </section>
+
+    <p class="result-count" id="resultCount" aria-live="polite"></p>
+
+    <!-- Book grid: each .book-card maps 1:1 to a row from the books table -->
+    <section class="book-grid" id="bookGrid" aria-label="Books read">
+      <% books.forEach(book => { %>
+        <article
+          class="book-card"
+          data-title="<%= book.title %>"
+          data-author="<%= book.author %>"
+          data-rating="<%= book.rating %>"
+          data-timestamp="<%= new Date(book.date_read).getTime() %>"
+        >
+          <a href="/books/<%= book.id %>" class="card-link">
+            <div class="card-cover">
+              <img
+                src="https://covers.openlibrary.org/b/isbn/<%= book.isbn %>-M.jpg"
+                alt="Cover of <%= book.title %>"
+                loading="lazy"
+                onerror="this.parentElement.classList.add('no-cover')"
+              >
+              <span class="no-cover-label">No cover found</span>
+            </div>
+            <div class="card-fold" aria-hidden="true"></div>
+            <div class="card-body">
+              <span class="card-rating" title="My rating"><%= book.rating %><span class="card-rating-max">/10</span></span>
+              <h3 class="card-title"><%= book.title %></h3>
+              <p class="card-author"><%= book.author %></p>
+              <p class="card-date">Read <%= new Date(book.date_read).toLocaleString('default', { month: 'long', year: 'numeric' }) %></p>
+            </div>
+          </a>
+        </article>
+      <% }) %>
+    </section>
+
+    <!-- Empty state: shown server-side if there are no books at all.
+         The search-no-results case is still handled by script.js client-side. -->
+    <div class="empty-state" id="emptyState" <%= books.length > 0 ? 'hidden' : '' %>>
+      <svg viewBox="0 0 64 64" fill="none" aria-hidden="true">
+        <path d="M32 14C26 10 16 9 8 11V46C16 44 26 45 32 50" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M32 14C38 10 48 9 56 11V46C48 44 38 45 32 50" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <p class="empty-title" id="emptyTitle">Your shelf is empty</p>
+      <p class="empty-sub" id="emptySub">Add the first book you've finished to start your ledger.</p>
+    </div>
+  </main>
+
+<%- include('partials/footer') %>

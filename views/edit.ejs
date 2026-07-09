@@ -1,0 +1,87 @@
+<%- include('partials/header') %>
+
+  <main class="form-main">
+    <a href="/books/<%= book.id %>" class="back-link">
+      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <path d="M19 12H5M5 12L11 18M5 12L11 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      Back to entry
+    </a>
+
+    <div class="form-card">
+      <h1 class="form-heading">Edit entry</h1>
+      <p class="form-sub">Update your rating, notes, or details for this book.</p>
+
+      <!-- method-override turns this normal POST into a real PUT request -->
+      <form class="book-form" id="bookForm" action="/books/<%= book.id %>?_method=PUT" method="POST" novalidate>
+
+        <div class="field-group isbn-group">
+          <label for="isbn">ISBN</label>
+          <div class="isbn-row">
+            <input type="text" id="isbn" name="isbn" value="<%= book.isbn %>" autocomplete="off">
+            <button type="button" class="btn btn-lookup" id="lookupBtn">
+              <span class="lookup-text">Fetch info</span>
+            </button>
+          </div>
+          <p class="field-hint" id="lookupStatus">Found on the back cover, near the barcode. We'll try to fill in the title for you.</p>
+        </div>
+
+        <div class="field-row">
+          <div class="field-group">
+            <label for="title">Title <span class="required">*</span></label>
+            <input type="text" id="title" name="title" value="<%= book.title %>" required>
+            <span class="field-error" data-error-for="title">Enter the book's title.</span>
+          </div>
+
+          <div class="field-group">
+            <label for="author">Author <span class="required">*</span></label>
+            <input type="text" id="author" name="author" value="<%= book.author %>" required>
+            <span class="field-error" data-error-for="author">Enter the author's name.</span>
+          </div>
+        </div>
+
+        <div class="field-row">
+          <div class="field-group">
+            <label for="rating">My rating <span class="required">*</span></label>
+            <input type="number" id="rating" name="rating" min="0" max="10" step="0.5" value="<%= book.rating %>" required>
+            <span class="field-error" data-error-for="rating">Give a rating between 0 and 10.</span>
+          </div>
+
+          <div class="field-group">
+            <label for="date_read">Date finished <span class="required">*</span></label>
+            <input
+              type="date"
+              id="date_read"
+              name="date_read"
+              value="<%= new Date(book.date_read).toISOString().split('T')[0] %>"
+              required
+            >
+            <span class="field-error" data-error-for="date_read">Pick the date you finished it.</span>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label for="notes">My notes</label>
+          <textarea id="notes" name="notes" rows="6"><%= book.notes %></textarea>
+        </div>
+
+        <div class="form-actions form-actions-split">
+          <button type="submit" form="deleteForm" class="btn btn-delete" id="deleteBtn">Delete entry</button>
+          <div class="form-actions-right">
+            <a href="/books/<%= book.id %>" class="btn btn-ghost">Cancel</a>
+            <button type="submit" class="btn btn-save">Save changes</button>
+          </div>
+        </div>
+      </form>
+    </div>
+<form
+        id="deleteForm"
+        action="/books/<%= book.id %>?_method=DELETE"
+        method="POST"
+        onsubmit="return confirm('Are you sure you want to permanently delete this book entry?');"
+      ></form>
+    
+    
+  </main>
+
+<%- include('partials/footer') %>
